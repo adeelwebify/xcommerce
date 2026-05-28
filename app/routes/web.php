@@ -1,10 +1,5 @@
 <?php
 
-return [
-    '/' => [
-        'method' => ['GET'],
-        'action' => function(){
-            return 'hello world';
-        }
-    ]
-];
+use Xcommerce\Core\App;
+
+App::get('/', fn() => App::view('home', ['name' => 'Adeel']));

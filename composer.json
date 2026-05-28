@@ -1,0 +1,14 @@
+{
+    "name": "adeel/xcommerce",
+    "autoload": {
+        "psr-4": {
+            "Xcommerce\\": "app/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Adeel"
+        }
+    ],
+    "require": {}
+}
