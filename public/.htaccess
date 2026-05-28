@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # 1. Prevent infinite loop: If the request is already index.php, stop rewriting.
+    RewriteRule ^index\.php$ - [L]
+
+    # 2. Prevent direct PHP access: If the request is for any PHP file (even if it exists),
+    # rewrite it to index.php.
+    RewriteCond %{REQUEST_URI} \.php$ [NC]
+    RewriteRule ^ index.php [QSA,L]
+
+    # 3. Handle root request: Rewrite the homepage (empty path) to index.php.
+    RewriteRule ^$ index.php [QSA,L]
+
+    # 4. General Router fallback: For all other requests, if the path doesn't point to an
+    # existing file or directory, rewrite the request to index.php.
+    # This allows direct access to assets like CSS, JS, images, etc.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
